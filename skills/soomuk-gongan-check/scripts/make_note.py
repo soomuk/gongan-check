@@ -5,8 +5,9 @@
 
 note.json 예:
   {"date": "2026-12-03", "done": 2, "kid": "K090",
+   "koan_ko": "만법귀일 (만 가지가 하나로 돌아가다)", "source_ko": "벽암록 45칙",
    "place": "●○○○ 멂 · 머리로 푼 답",
-   "caught": ["옛 구절 끌어옴(D09)", "공식으로 풀기(D02)"],
+   "caught": ["옛 구절 끌어오기", "뜻풀이"],
    "question": "등식을 지우고 나면, 하나는 어디로 돌아가는가",
    "next": "답을 만들지 말고 '하나는 어디로' 하나만 품고 지내기"}
 
@@ -97,10 +98,13 @@ def build(d):
     caught = d.get('caught') or ['따로 걸린 자리 없음']
     if isinstance(caught, str): caught = [caught]
     e = html.escape
+    title = d.get('koan_ko') or d.get('koan', '')
+    han = d.get('koan', '') if d.get('koan_ko') else ''
+    src = d.get('source_ko') or d.get('source', '')
     text = '\n'.join([
         '── 참구 노트 ──',
         f"날짜: {d['date']} · 오늘 점검 {done}/{limit}",
-        f"공안: {d.get('koan','')} ({d.get('source','')})  {d.get('kid','')}".rstrip(),
+        f"공안: {title}{(' · ' + han) if han else ''} · {src}  {d.get('kid','')}".rstrip(),
         f"드는 자리: {d.get('point','')}",
         *([f"화두와의 거리: {d['place']}"] if d.get('place') else []),
         f"오늘 걸렸던 자리: {' → '.join(caught)}",
@@ -111,8 +115,8 @@ def build(d):
     body = f"""<div class="wrap"><div class="card">
 <div class="seal">參</div>
 <p class="kicker">參究 노트</p>
-<h1>{e(d.get('koan',''))}</h1>
-<p class="src">{e(d.get('source',''))}{' · ' + e(d['kid']) if d.get('kid') else ''}</p>
+<h1>{e(title)}</h1>
+<p class="src">{(e(han) + ' · ') if han else ''}{e(src)}{' · ' + e(d['kid']) if d.get('kid') else ''}</p>
 <div class="meta"><span>{e(d['date'])}</span><span>오늘 점검 {done}/{limit}<span class="dots">{dots}</span></span></div>
 <div class="row"><div class="lab">드는 자리</div><div class="val">{e(d.get('point',''))}</div></div>
 {('<div class="row"><div class="lab">화두와의 거리</div><div class="val">' + e(d['place']) + '</div></div>') if d.get('place') else ''}
@@ -135,7 +139,7 @@ catch(x){{t.select();try{{document.execCommand('copy');ok()}}catch(y){{}}}}}};
     page = f"""<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>참구 노트 · {e(d.get('koan',''))} · {e(d['date'])}</title>
+<title>참구 노트 · {e(title)} · {e(d['date'])}</title>
 <style>{css}</style></head><body>
 {body}
 </body></html>"""
