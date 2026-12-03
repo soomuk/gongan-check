@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "이 스킬을 연구에 썼다면 아래와 같이 밝혀 주십시오. If you use this skill, please cite it as below."
+title: "soomuk-gongan-check: 선(禪) 공안 점검 스킬"
+type: software
+authors:
+  - family-names: Han
+    given-names: Minsu
+    affiliation: "Tongmyong University (동명대학교)"
+version: 1.0.0
+date-released: 2026-12-03
+license: CC-BY-NC-SA-4.0
+repository-code: "https://github.com/soomuk/gongan-check"
+url: "https://github.com/soomuk/gongan-check"
+keywords:
+  - zen
+  - koan
+  - hwadu
+  - 공안
+  - 화두
+  - 간화선
