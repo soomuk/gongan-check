@@ -1,0 +1,14 @@
+{
+  "name": "soomuk",
+  "description": "수묵학술문화연구소 공개 Claude 스킬 — 공안 점검",
+  "owner": {
+    "name": "한민수(동명대)"
+  },
+  "plugins": [
+    {
+      "name": "soomuk-gongan-check",
+      "source": "./",
+      "description": "공안(화두)에 직접 답하면 어디에 걸렸는지 점검하고 다시 의심하도록 되돌려 주는 선(禪) 공안 점검 스킬"
+    }
+  ]
+}

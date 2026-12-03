@@ -1,0 +1,20 @@
+{
+  "name": "soomuk-gongan-check",
+  "version": "1.0.0",
+  "description": "공안(화두)에 직접 답하면 어디에 걸렸는지(병통)와 화두와의 거리를 점검하고, 답을 알려 주지 않은 채 다시 의심하도록 되돌려 주는 선(禪) 공안 점검 스킬 · 하루 두 번 점검 · 참구 노트(HTML)",
+  "author": {
+    "name": "한민수(동명대)"
+  },
+  "homepage": "https://github.com/soomuk/gongan-check",
+  "repository": "https://github.com/soomuk/gongan-check",
+  "license": "CC-BY-NC-SA-4.0",
+  "keywords": [
+    "zen",
+    "chan",
+    "seon",
+    "koan",
+    "hwadu",
+    "buddhism",
+    "korean"
+  ]
+}
